@@ -1,0 +1,9 @@
+{
+  "name": "simulator-web-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.mjs", "dev": "node local.mjs" },
+  "dependencies": { "playwright": "1.65.2" }
+}

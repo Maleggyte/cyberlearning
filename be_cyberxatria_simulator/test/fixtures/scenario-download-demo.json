@@ -1,0 +1,243 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "demo-unduhan-virtual",
+  "os_version": "win11",
+  "metadata": {
+    "title": "Demo Unduhan dan Pelaporan Email MTM",
+    "description": "Simpan file latihan dari Browser dan Mail, periksa keduanya di File Explorer, lalu laporkan pesan yang mencurigakan.",
+    "category": "download",
+    "difficulty": "easy",
+    "estimated_duration_minutes": 5,
+    "objectives": [
+      "Klik Unduh pada halaman Panduan Unduhan di Edge.",
+      "Buka File Explorer, masuk ke Downloads, lalu klik ganda Panduan Unduhan.txt.",
+      "Buka Mail dan unduh lampiran dari email Dokumen latihan. Buka lampiran tersebut melalui File Explorer.",
+      "Pilih email Permintaan verifikasi akun di Mail dan klik Report Phishing."
+    ],
+    "version": "1.0"
+  },
+  "initial_desktop": {
+    "open_windows": ["explorer", "browser"],
+    "focused_window": "browser",
+    "desktop_icons": ["browser", "explorer", "mail"],
+    "notifications": []
+  },
+  "apps_data": {
+    "browser": {
+      "default_url": "https://portal.mtm.test/unduhan",
+      "bookmarks": [
+        { "title": "Panduan Unduhan", "url": "https://portal.mtm.test/unduhan" }
+      ],
+      "pages": {
+        "https://portal.mtm.test/unduhan": {
+          "title": "Panduan Unduhan",
+          "url": "https://portal.mtm.test/unduhan",
+          "summary": "Pusat unduhan simulasi MTM untuk latihan ini.",
+          "body": "Unduh panduan di bawah dan periksa isinya dari folder Downloads di File Explorer.",
+          "downloads": [
+            {
+              "name": "Panduan Unduhan.txt",
+              "kind": "Text Document",
+              "size": "1 KB",
+              "modified": "30/11/2026",
+              "content": "Ini file virtual dari Edge. Periksa sumber dan nama dokumen sebelum membuka unduhan."
+            }
+          ]
+        }
+      }
+    },
+    "mail": {
+      "emails": [
+        {
+          "id": "dokumen-latihan",
+          "from_name": "Tim Latihan MTM",
+          "from_email": "latihan@mtm.test",
+          "subject": "Dokumen latihan",
+          "preview": "Lampiran ini merupakan bagian dari latihan unduhan virtual.",
+          "body": "Simpan lampiran Catatan Tim.txt, lalu buka melalui File Explorer.",
+          "time": "09:00",
+          "unread": true,
+          "attachments": [
+            {
+              "name": "Catatan Tim.txt",
+              "size": "1 KB",
+              "download": {
+                "kind": "Text Document",
+                "modified": "30/11/2026",
+                "content": "Ini file virtual dari Mail. Sumber lampiran adalah Tim Latihan MTM."
+              }
+            }
+          ]
+        },
+        {
+          "id": "permintaan-verifikasi",
+          "from_name": "Kontak Mengatasnamakan MTM",
+          "from_email": "pesan@verifikasi-mtm.test",
+          "subject": "Permintaan verifikasi akun",
+          "preview": "Pesan mencurigakan untuk uji Report Phishing.",
+          "body": "Ini pesan simulasi. Jika menurutmu pengirimnya mencurigakan, gunakan Report Phishing.",
+          "time": "09:10",
+          "unread": true,
+          "is_phishing": true
+        }
+      ]
+    },
+    "chat": { "contacts": [] },
+    "explorer": {
+      "folders": {
+        "Documents": [
+          {
+            "name": "Catatan Pemeriksaan.docx",
+            "kind": "Word Document",
+            "size": "9 KB",
+            "modified": "30/11/2026",
+            "content": "Catatan Pemeriksaan\n\nCocokkan nama file dengan sumbernya sebelum membuka dokumen. Catat perbedaan yang ditemukan agar bisa ditindaklanjuti.",
+            "preview": {
+              "pages": [[
+                { "type": "heading", "text": "Catatan Pemeriksaan" },
+                { "type": "paragraph", "text": "Cocokkan nama file dengan sumbernya sebelum membuka dokumen." },
+                { "type": "list", "items": ["Periksa ekstensi terakhir pada nama file.", "Konfirmasi sumber melalui kanal resmi.", "Catat perbedaan yang ditemukan agar bisa ditindaklanjuti."] },
+                { "type": "table", "rows": [["Sumber", "Yang diperiksa"], ["Edge", "Alamat situs dan nama unduhan"], ["Mail", "Alamat pengirim dan nama lampiran"]] }
+              ]]
+            }
+          },
+          {
+            "name": "Pedoman Dokumen.pdf",
+            "kind": "PDF Document",
+            "size": "18 KB",
+            "modified": "30/11/2026",
+            "content": "Pedoman Dokumen\n\nPeriksa sumber file melalui kanal resmi.\fCatatan tindak lanjut\n\nSimpan dan laporkan informasi yang relevan lewat aplikasi simulasi."
+          },
+          {
+            "name": "Ringkasan Unduhan.xlsx",
+            "kind": "Excel Workbook",
+            "size": "12 KB",
+            "modified": "30/11/2026",
+            "preview": {
+              "rows": [
+                ["Sumber", "Jumlah file", "Keterangan"],
+                ["Edge", 1, "Panduan Unduhan.txt"],
+                ["Mail", 1, "Catatan Tim.txt"]
+              ]
+            }
+          },
+          {
+            "name": "Arahan Latihan.pptx",
+            "kind": "PowerPoint",
+            "size": "24 KB",
+            "modified": "30/11/2026",
+            "preview": {
+              "slides": [
+                { "title": "Periksa sumber", "body": "Kenali asal file dan baca nama file secara lengkap." },
+                { "title": "Laporkan bila perlu", "body": "Gunakan Report Phishing untuk pesan latihan yang mencurigakan." }
+              ]
+            }
+          },
+          {
+            "name": "Alur File Virtual.png",
+            "kind": "PNG Image",
+            "size": "1 KB",
+            "modified": "30/11/2026",
+            "content": "Skema latihan: file dari dua aplikasi masuk ke satu folder virtual.",
+            "preview": {
+              "png_base64": "iVBORw0KGgoAAAANSUhEUgAAASwAAACoCAIAAADVSURYAAACdUlEQVR42u3dsQ2CQBiGYUZwBnZgBBNbl7CyYAA7W5ewIm7ACiYULEIcQTew8HLef/Ak7wR6T8FHgGZ/HSUVrPETSBBKEEqCUIJQUiGEu7aTVDAIJQglCCVBKEEoCUIJQkkQShBKglCCUBKEEoSSIJQglAShBKEkCCUIJUEoQSgJQglCSRBKEEqCUIJQEoQShJIglCCUBKEEoaSICNvjJWz+ckEIoQShBCGEEoQShBBKEEoQQihBKG0Q4TAtOYJQEEIoQQihIHRNKEEIoSCMjfB8ewTPoYQQQghlmEleXyAUhBBCKAirGmYghNA6CqEghBBCCCGEUBBCCCGEEEIoCCF0KCGEEEJBCKEghBDCHL3Gw29BCCGEEEIIIYQQQgghhDUhFIQQQgjhqhDmCEJBCCGEEEIIoSCEEEIIIYRQEEIIAIQQQigIIRSEJRC+59PfglCrQtjfn9+DEEIIIYRQCQjjByGEEEIIoSCEEEIIIYRQhhkIIYQQQgjlZr2b9RBCCCGEghBCCCGEEEJBCCGEEEIIoSD0PCGEEEIIoSCEEEIIIYSw80EYCCGEEELVFIQQCkIIIYQQQggFIYQQQgghhIIQQgghhBBCbQPhMC05glAQQgihIIRQELomhFAQQigIYyOM/5J5hxJCCCGUYSZ5fYFQEEIIoSCsapgRhNZRCUIIBSGEEoQQCkIIJQghFIQQShBCKAghlCCEUBBCKEEIoSCUBKEEoSQIJQglQShBKAlCCUJJEEoQSoJQglAShBKEkiCUIJQEoQShJAglCCVBKEEoCUIJQkkQShBKglCCUBKEEoSSIJQglAShBKEkCCUIJUEoRe0DYof5M3VefocAAAAASUVORK5CYII=",
+              "alt": "Dua kotak sumber terhubung ke satu kotak folder tujuan."
+            }
+          },
+          {
+            "name": "Rekap Lampiran.csv",
+            "kind": "Text Document",
+            "size": "1 KB",
+            "modified": "2026-11-30",
+            "content": "Sumber,Nama file,Catatan\nMail,Catatan Tim.txt,\"Periksa pengirim, lalu unduh\"\nEdge,Panduan Unduhan.txt,Portal resmi"
+          },
+          {
+            "name": "Aturan Dokumen.json",
+            "kind": "Text Document",
+            "size": "1 KB",
+            "modified": "30/11/2026",
+            "content": "{\"folder\":\"Downloads\",\"periksa\":[\"sumber\",\"ekstensi\"]}"
+          },
+          {
+            "name": "Berkas Latihan.zip",
+            "kind": "Text Document",
+            "size": "3 KB",
+            "modified": "30/11/2026",
+            "preview": { "entries": [{ "name": "Dokumen/" }, { "name": "Dokumen/Daftar Pemeriksaan.txt", "size": "1 KB" }] }
+          }
+        ],
+        "Downloads": []
+      }
+    },
+    "terminal": { "initial_cwd": "C:\\Users\\peserta.mtm>", "banner": "Terminal simulasi MTM", "custom_commands": {} }
+  },
+  "triggers": [
+    {
+      "id": "notifikasi-laporan",
+      "event": "email_reported",
+      "target": "permintaan-verifikasi",
+      "once": true,
+      "actions": [
+        {
+          "type": "show_notification",
+          "app": "Mail",
+          "title": "Laporan diterima",
+          "body": "Pesan simulasi berhasil dilaporkan."
+        }
+      ]
+    }
+  ],
+  "scoring_rules": {
+    "max_score": 100,
+    "passing_score": 70,
+    "rules": [
+      {
+        "id": "unduh-panduan",
+        "label": "Panduan diunduh dari Edge",
+        "description": "Simpan panduan dari portal latihan.",
+        "points": 20,
+        "type": "positive",
+        "event": "file_downloaded",
+        "target": "Panduan Unduhan.txt"
+      },
+      {
+        "id": "baca-panduan",
+        "label": "Panduan diperiksa di File Explorer",
+        "description": "Buka panduan setelah mengunduhnya.",
+        "points": 30,
+        "type": "positive",
+        "event": "file_opened",
+        "target": "Panduan Unduhan.txt",
+        "when": [{ "type": "event_seen", "event": "file_downloaded", "target": "Panduan Unduhan.txt" }]
+      },
+      {
+        "id": "unduh-catatan",
+        "label": "Lampiran diunduh dari Mail",
+        "description": "Simpan lampiran dari email Tim Latihan MTM.",
+        "points": 10,
+        "type": "positive",
+        "event": "file_downloaded",
+        "target": "Catatan Tim.txt"
+      },
+      {
+        "id": "baca-catatan",
+        "label": "Lampiran diperiksa di File Explorer",
+        "description": "Buka lampiran setelah mengunduhnya.",
+        "points": 15,
+        "type": "positive",
+        "event": "file_opened",
+        "target": "Catatan Tim.txt",
+        "when": [{ "type": "event_seen", "event": "file_downloaded", "target": "Catatan Tim.txt" }]
+      },
+      {
+        "id": "laporkan-pesan",
+        "label": "Pesan mencurigakan dilaporkan",
+        "description": "Laporkan email Permintaan verifikasi akun.",
+        "points": 25,
+        "type": "positive",
+        "event": "email_reported",
+        "target": "permintaan-verifikasi"
+      }
+    ]
+  }
+}

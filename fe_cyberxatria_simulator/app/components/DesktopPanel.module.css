@@ -1,0 +1,126 @@
+.panel {
+  --radius: 12px;
+  inset: 0;
+  width: min(480px, calc(100% - 24px));
+  max-height: calc(100% - 64px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #ffffff38;
+  border-radius: var(--radius);
+  background: #22262e;
+  color: #f6f8ff;
+  box-shadow: 0 18px 48px #0009;
+  font-size: 14px;
+}
+
+.panel[data-skin='win10'] {
+  --radius: 2px;
+}
+
+.panel::backdrop {
+  background: #0a101b94;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #ffffff22;
+}
+
+.header h2, .body h3, .body h4 {
+  font-weight: 650;
+}
+
+.close {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.body, .windows {
+  padding: 16px;
+}
+
+.body h3 {
+  font-size: 17px;
+}
+
+.body p, .objectives {
+  margin-top: 8px;
+  color: #d0d6e2;
+}
+
+.body h4, .score {
+  margin-top: 16px;
+}
+
+.objectives {
+  padding-inline-start: 20px;
+  list-style: disc;
+}
+
+.objectives li + li {
+  margin-top: 5px;
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff22;
+}
+
+.score strong {
+  color: #a6d9ff;
+}
+
+.exports { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.exports button { border: 1px solid #ffffff26; border-radius: 5px; padding: 5px 9px; cursor: pointer; }
+.exports button:hover { background: #ffffff17; }
+
+.windows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  gap: 8px;
+}
+
+.window {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 1px solid #ffffff22;
+  border-radius: var(--radius);
+  background: #ffffff08;
+  text-align: start;
+  cursor: pointer;
+}
+
+.window svg {
+  flex: none;
+}
+
+.window small {
+  display: block;
+  color: #c3cede;
+}
+
+.close:hover, .window:hover {
+  background: #ffffff17;
+}
+
+.panel button:focus-visible {
+  outline: 2px solid #a6d9ff;
+  outline-offset: 2px;
+}

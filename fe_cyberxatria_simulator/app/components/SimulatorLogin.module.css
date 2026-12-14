@@ -1,0 +1,255 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  padding: clamp(12px, 4vw, 48px);
+  overflow: auto;
+  user-select: text;
+  background: radial-gradient(ellipse at 12% 10%, #dce7fe, transparent 55%), #edf1f8;
+  color: #142039;
+}
+
+.card {
+  width: min(100%, 960px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  overflow: hidden;
+  border: 1px solid #fff;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 70px #19376726;
+}
+
+.brandPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 4vw, 44px);
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background: radial-gradient(ellipse at 100% 86%, #2c61db, transparent 74%), #101f43;
+}
+
+.brand {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 9px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  border-radius: 10px;
+  background: #ffffff24;
+}
+
+.mark span {
+  border-radius: 1px;
+  background: #deeaff;
+}
+
+.artwork {
+  position: absolute;
+  inset: 16% 0 0;
+  display: grid;
+  place-items: center;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 39px, #c6d9ff1a 40px 41px);
+  mask-image: linear-gradient(transparent, black 20%);
+  pointer-events: none;
+}
+
+.window {
+  display: flex;
+  align-items: start;
+  gap: 6px;
+  width: 55%;
+  aspect-ratio: 1.25;
+  padding: 14px;
+  transform: rotate(-12deg);
+  border: 1px solid #e7f0ff75;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #a3c1ff72, #b6d7ff0d);
+  box-shadow: 16px 20px 0 -1px #d4e2ff22, 0 20px 45px #07153480;
+  backdrop-filter: blur(7px);
+}
+
+.window span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e1edff;
+}
+
+.formPanel {
+  padding: clamp(24px, 5vw, 62px);
+}
+
+.heading {
+  margin-bottom: 28px;
+}
+
+.heading h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 730;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.heading p {
+  margin: 0;
+  color: #52617a;
+  font-size: 15px;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #b9c5d8;
+  border-radius: 10px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+.passwordField {
+  position: relative;
+}
+
+.passwordField input {
+  padding-inline-end: 106px;
+}
+
+.screen button {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.togglePassword {
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-end: 2px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  color: #234d99;
+  font-size: 12px;
+}
+
+.screen :is(button, input):focus-visible {
+  outline: 2px solid #2457d0;
+  outline-offset: 2px;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: #b42334;
+}
+
+.error {
+  margin: 0;
+  color: #a51d2d;
+  font-size: 13px;
+}
+
+.submit {
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #2451c4;
+  color: #fff;
+}
+
+.submit:hover {
+  background: #1d43a5;
+}
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-top: 22px;
+  padding: 13px;
+  border: 1px solid #e1e8f6;
+  border-radius: 12px;
+  background: #f4f7fe;
+  font-size: 13px;
+}
+
+.demo h2 {
+  margin: 0 0 4px;
+  font-weight: 650;
+}
+
+.demo dl {
+  margin: 0;
+}
+
+.demo dl div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  color: #435672;
+}
+
+.demo dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #142039;
+}
+
+.fillDemo {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #b9c9e7;
+  border-radius: 8px;
+  color: #234d99;
+  background: #fff;
+}
+
+.fillDemo:hover, .togglePassword:hover {
+  background: #e7efff;
+}
+
+@media (max-width: 720px) {
+  .card {
+    max-width: 460px;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 20px;
+  }
+
+  .brandPanel {
+    padding: 18px 24px;
+  }
+
+  .artwork {
+    display: none;
+  }
+}

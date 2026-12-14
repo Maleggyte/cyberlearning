@@ -1,0 +1,316 @@
+.dialog, .toast {
+  --panel: #202020;
+  --bar: #303030;
+  --border: #ffffff26;
+  --text: #fff;
+  --secondary: #cecece;
+  --radius: 10px;
+  color: var(--text);
+}
+
+.dialog[data-skin='win10'], .toast[data-skin='win10'] {
+  --panel: #252525;
+  --bar: #333;
+  --radius: 2px;
+}
+
+.stack {
+  position: fixed;
+  right: 14px;
+  bottom: 60px;
+  z-index: 1000;
+  display: grid;
+  gap: 8px;
+  width: min(360px, calc(100% - 28px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid #4dbd82;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 8px 28px #0006;
+  font-size: 14px;
+  animation: appear 180ms ease-out both;
+}
+
+.toastText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.points {
+  color: #82e4aa;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.toast .points {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #163b2c;
+  font-variant-numeric: tabular-nums;
+}
+
+.warning .points {
+  color: #ffb4ac;
+}
+
+.toast p {
+  margin-top: 3px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.check, .threatBody > span {
+  display: grid;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.check {
+  background: #163b2c;
+  color: #82e4aa;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.dialog[open] {
+  display: grid;
+  overflow: auto;
+  padding: 16px;
+}
+
+.dialog::backdrop {
+  background: #100c16ac;
+}
+
+.incidentBar {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 0;
+  border-bottom: 1px solid #803d48;
+  background: #201a22;
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.threatTab {
+  display: flex;
+  align-items: center;
+  flex: 0 1 178px;
+  min-width: 74px;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid #65404b;
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: #37242d;
+  color: var(--text);
+  font-size: 11px;
+  animation: appear 155ms ease-out both;
+  animation-delay: calc(var(--order) * 115ms);
+}
+
+.threatTab span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.threatTab svg, .titleBar svg { flex: none; width: 13px; height: 13px; }
+.threatTab svg:first-child { color: #ffb4ac; }
+
+.close {
+  display: grid;
+  flex: none;
+  width: 30px;
+  height: 28px;
+  margin-bottom: 6px;
+  place-items: center;
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.close:hover { background: #65404b; }
+.close:focus-visible { outline: 2px solid #a6d6ff; outline-offset: 2px; }
+
+.warningHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.warningHeading > span {
+  display: grid;
+  flex: none;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border-radius: var(--radius);
+  background: #57262d;
+  color: #ffb4ac;
+}
+
+.cascade {
+  position: fixed;
+  inset: max(12%, 52px) max(5%, 14px) max(7%, 14px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.threatWindow, .warning {
+  overflow: hidden;
+  border: 1px solid #b84b51;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 14px 36px #0009;
+}
+
+.threatWindow {
+  width: min(100%, 252px);
+  font-size: 12px;
+  animation: appear 160ms ease-out both;
+  animation-delay: calc(var(--order) * 115ms + 55ms);
+}
+
+.threatWindow:nth-child(2n) {
+  align-self: end;
+}
+
+.threatWindow:nth-child(4n + 1) {
+  align-self: start;
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  background: var(--bar);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.threatBody {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 10px;
+  color: var(--secondary);
+}
+
+.threatBody > span {
+  background: #57262d;
+  color: #ffb4ac;
+}
+
+.warning {
+  position: relative;
+  width: min(100%, 440px);
+  margin: auto;
+  animation: appear 180ms ease-out both;
+}
+
+.warning .titleBar {
+  background: #4c252c;
+}
+
+.warningBody {
+  padding: clamp(16px, 4vw, 26px);
+}
+
+.warning h2 {
+  color: #ffb4ac;
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.warning p {
+  margin-top: 9px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+.warning button {
+  margin-top: 20px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bar);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.warning button:hover {
+  background: #414141;
+}
+
+.warning button:focus-visible {
+  outline: 2px solid #a6d6ff;
+  outline-offset: 2px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .cascade {
+    inset-inline: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast, .warning, .threatTab {
+    animation: none;
+  }
+
+  .cascade {
+    display: none;
+  }
+}

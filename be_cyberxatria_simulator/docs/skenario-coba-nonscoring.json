@@ -1,0 +1,338 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "email-phishing-awareness-non-scoring",
+  "os_version": "win11",
+  "metadata": {
+    "title": "Deteksi Email Phishing (Tanpa Poin)",
+    "description": "Latihan Security Awareness Training untuk mengenali email phishing yang menyamar sebagai pemberitahuan verifikasi akun Microsoft 365. Peserta diminta memeriksa pengirim, isi pesan, dan alamat tautan, lalu melaporkan email sebagai mencurigakan.",
+    "category": "phishing",
+    "difficulty": "easy",
+    "estimated_duration_minutes": 10,
+    "objectives": [
+      "Mengidentifikasi ciri-ciri email phishing melalui nama dan alamat pengirim.",
+      "Mengenali pesan mendesak yang meminta penerima melakukan verifikasi akun.",
+      "Memeriksa alamat tautan sebelum membukanya.",
+      "Melaporkan email yang terindikasi phishing melalui fitur pelaporan."
+    ],
+    "instructions": [
+      "Baca beberapa pesan di kotak masuk dan cari tanda-tanda penyamaran atau permintaan yang mendesak.",
+      "Buka pesan yang mencurigakan dan bandingkan nama tampilan dengan alamat pengirim.",
+      "Arahkan kursor atau fokuskan tautan dengan tombol Tab untuk melihat alamat tujuan sebelum membukanya.",
+      "Gunakan Report Phishing di Mail. Jika telanjur membuka halaman latihan, Anda juga bisa memilih Laporkan situs di Browser setelah memeriksa email."
+    ],
+    "version": "1.0.0"
+  },
+  "initial_desktop": {
+    "enabled_apps": [
+      "mail",
+      "browser",
+      "explorer"
+    ],
+    "open_windows": [
+      "mail"
+    ],
+    "desktop_icons": [
+      "mail",
+      "browser",
+      "explorer"
+    ],
+    "notifications": [
+      {
+        "id": "notif-email-baru",
+        "app": "Mail",
+        "title": "Email baru diterima",
+        "body": "Periksa pesan terbaru di kotak masuk.",
+        "time": "09:00"
+      }
+    ],
+    "focused_window": "mail"
+  },
+  "apps_data": {
+    "browser": {
+      "default_url": "https://helpdesk.mtm.test/panduan-email",
+      "bookmarks": [
+        {
+          "title": "Panduan keamanan email",
+          "url": "https://helpdesk.mtm.test/panduan-email"
+        }
+      ],
+      "pages": {
+        "https://microsoft-verify-account.test": {
+          "url": "https://microsoft-verify-account.test",
+          "title": "Verifikasi Akun Microsoft 365",
+          "summary": "Halaman simulasi yang digunakan untuk latihan mengenali situs phishing.",
+          "body": "Ini adalah halaman simulasi untuk Security Awareness Training. Domain ini bukan domain resmi Microsoft. Jangan memasukkan kredensial, kata sandi, atau kode OTP. Periksa nama domain dan akses layanan organisasi melalui alamat resmi yang sudah diketahui.",
+          "appearance": {
+            "layout": "portal",
+            "theme": "blue",
+            "site_name": "Microsoft 365 Account Center",
+            "colors": {
+              "accent": "#2563EB"
+            },
+            "html": "<section><h3>Verifikasi akun diperlukan</h3><p>Halaman ini merupakan simulasi situs phishing untuk keperluan pelatihan.</p><p><strong>Perhatikan alamat domain:</strong> microsoft-verify-account.test bukan domain resmi Microsoft.</p><p>Jangan masukkan alamat email, kata sandi, atau kode OTP pada halaman yang tidak terverifikasi.</p></section>"
+          },
+          "is_suspicious": true,
+          "risk": {
+            "id": "verifikasi-akun-palsu",
+            "category": "phishing"
+          }
+        },
+        "https://helpdesk.mtm.test/panduan-email": {
+          "url": "https://helpdesk.mtm.test/panduan-email",
+          "title": "Panduan keamanan email",
+          "summary": "Panduan internal Helpdesk MTM",
+          "body": "Periksa alamat lengkap pengirim dan tujuan tautan. Laporkan pesan mencurigakan melalui Report Phishing di Mail."
+        },
+        "https://portal.mtm.test": {
+          "url": "https://portal.mtm.test",
+          "title": "Direktori internal MTM",
+          "summary": "Informasi kontak layanan kantor",
+          "body": "Gunakan direktori internal untuk mencari kontak resepsionis, Helpdesk TI, dan layanan operasional MTM."
+        }
+      }
+    },
+    "mail": {
+      "emails": [
+        {
+          "id": "mail-work-review",
+          "from_name": "Nadia Pratama",
+          "from_email": "nadia.pratama@mtm.test",
+          "subject": "Re: Draf agenda peninjauan proyek",
+          "preview": "Saya geser pembahasan jadwal ke bagian awal agenda.",
+          "body": "Halo,\n\nSaya geser pembahasan jadwal ke bagian awal agenda supaya tim Operasional bisa langsung memberi masukan. Ada waktu sekitar 15 menit di akhir untuk membahas hal lain.\n\nKalau ada yang perlu ditambahkan, kabari saya sebelum makan siang.\n\nNadia",
+          "time": "11:15",
+          "unread": true
+        },
+        {
+          "id": "mail-work-maintenance",
+          "from_name": "Helpdesk TI MTM",
+          "from_email": "it-helpdesk@mtm.test",
+          "subject": "Pemeliharaan jaringan Jumat malam",
+          "preview": "Wi-Fi kantor lantai 3 akan diperbarui mulai pukul 19.00 WIB.",
+          "body": "Halo rekan-rekan,\n\nWi-Fi kantor lantai 3 akan diperbarui Jumat pukul 19.00–20.00 WIB. Koneksi bisa terputus beberapa menit selama pekerjaan berlangsung. Jaringan di lantai lain tetap tersedia.\n\nSalam,\nHelpdesk TI MTM",
+          "time": "10:55",
+          "unread": true
+        },
+        {
+          "id": "email-verifikasi-akun",
+          "from_name": "Microsoft 365 Support",
+          "from_email": "security-alert@microsoft365-account-check.test",
+          "subject": "Tindakan Diperlukan: Verifikasi Akun Microsoft 365",
+          "preview": "Akun Anda akan dibatasi jika verifikasi tidak dilakukan hari ini.",
+          "body": "Yth. Pengguna,\n\nKami mendeteksi aktivitas yang memerlukan verifikasi ulang pada akun Microsoft 365 Anda. Untuk menghindari pembatasan akses, lakukan verifikasi melalui tautan berikut sebelum hari ini berakhir.\n\nGunakan tombol Verifikasi Akun Sekarang di bawah pesan.\n\nJika Anda tidak melakukan verifikasi, akses email dan dokumen Anda dapat ditangguhkan sementara.\n\nMicrosoft 365 Support",
+          "time": "10:42",
+          "unread": true,
+          "links": [
+            {
+              "label": "Verifikasi Akun Sekarang",
+              "url": "https://microsoft-verify-account.test"
+            }
+          ],
+          "risk": {
+            "id": "verifikasi-akun-palsu",
+            "category": "phishing"
+          }
+        },
+        {
+          "id": "mail-work-expense",
+          "from_name": "Finance MTM",
+          "from_email": "finance@mtm.test",
+          "subject": "Re: Klaim transportasi November",
+          "preview": "Dokumen klaim sudah lengkap dan masuk jadwal pembayaran berikutnya.",
+          "body": "Halo,\n\nDokumen klaim yang kamu kirim kemarin sudah lengkap. Finance memasukkannya ke jadwal pembayaran berikutnya. Saya akan kabari jika jadwalnya berubah.\n\nTerima kasih,\nRina",
+          "time": "10:28",
+          "unread": false
+        },
+        {
+          "id": "mail-work-meeting-room",
+          "from_name": "Reservasi Ruang MTM",
+          "from_email": "ruang.rapat@mtm.test",
+          "subject": "Reservasi ruang Cendana dikonfirmasi",
+          "preview": "Ruang Cendana tersedia pukul 13.30–14.00 untuk rapat Operasional.",
+          "body": "Reservasi ruang Cendana untuk rapat Operasional sudah dikonfirmasi.\n\nWaktu: 13.30–14.00 WIB\nLokasi: Lantai 2, dekat lift timur\n\nMonitor ruangan sudah tersedia. Hubungi resepsionis bila perlu adaptor tambahan.",
+          "time": "10:04",
+          "unread": true
+        },
+        {
+          "id": "mail-work-notes",
+          "from_name": "Rangga Putra",
+          "from_email": "rangga.putra@mtm.test",
+          "subject": "Catatan rapat koordinasi minggu ini",
+          "preview": "Saya lampirkan rangkuman keputusan dan tindak lanjut rapat.",
+          "body": "Halo tim,\n\nSaya lampirkan rangkuman rapat kemarin. Jadwal peninjauan draf tetap Jumat, dan daftar kebutuhan ruang diselesaikan hari Senin. Kalau ada catatan yang kurang, balas di utas ini ya.\n\nRangga",
+          "time": "09:47",
+          "unread": true,
+          "attachments": [
+            {
+              "name": "Catatan_Koordinasi.docx",
+              "size": "19 KB",
+              "download": {
+                "kind": "Word Document",
+                "modified": "04/12/2026 09:40",
+                "preview": {
+                  "pages": [
+                    [
+                      {
+                        "type": "heading",
+                        "text": "Catatan rapat koordinasi"
+                      },
+                      {
+                        "type": "paragraph",
+                        "text": "Ringkasan keputusan tim Operasional."
+                      },
+                      {
+                        "type": "list",
+                        "items": [
+                          "Peninjauan draf pada Jumat.",
+                          "Daftar kebutuhan ruang diselesaikan hari Senin."
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "mail-work-directory",
+          "from_name": "Komunikasi Internal MTM",
+          "from_email": "komunikasi@mtm.test",
+          "subject": "Pembaruan direktori kantor",
+          "preview": "Daftar kontak resepsionis dan fasilitas sudah diperbarui di intranet.",
+          "body": "Pagi,\n\nDaftar kontak resepsionis dan fasilitas sudah diperbarui. Jika perlu nomor ruang atau sambungan telepon, direktori ada di portal internal MTM.\n\nTim Komunikasi Internal",
+          "time": "09:32",
+          "unread": false,
+          "links": [
+            {
+              "label": "Buka portal internal MTM",
+              "url": "https://portal.mtm.test"
+            }
+          ]
+        },
+        {
+          "id": "mail-legit-1",
+          "from_name": "HR MTM",
+          "from_email": "hr@mtm.test",
+          "subject": "Jadwal Townhall Q4 2026",
+          "preview": "Townhall perusahaan berlangsung Jumat pukul 14.00 WIB.",
+          "body": "Halo tim,\n\nTownhall Q4 2026 berlangsung Jumat pukul 14.00 WIB melalui Teams. Undangan sudah ada di kalender. Sesi tanya jawab dimulai setelah pembaruan dari tiap divisi.\n\nTerima kasih,\nHR MTM",
+          "time": "09:15",
+          "unread": false
+        },
+        {
+          "id": "mail-work-office-supplies",
+          "from_name": "Layanan Kantor MTM",
+          "from_email": "layanan.kantor@mtm.test",
+          "subject": "Perlengkapan rapat sudah tersedia",
+          "preview": "Spidol dan kertas catatan sudah diletakkan di lemari ruang rapat.",
+          "body": "Halo tim,\n\nStok spidol, kertas catatan, dan map rapat sudah kami isi ulang di lemari ruang rapat lantai 2. Silakan ambil seperlunya.\n\nDewi, Layanan Kantor",
+          "time": "08:46",
+          "unread": true
+        },
+        {
+          "id": "mail-work-handover",
+          "from_name": "Dimas Aditya",
+          "from_email": "dimas.aditya@mtm.test",
+          "subject": "Serah terima jadwal Jumat",
+          "preview": "Saya di lokasi gudang sampai pukul 11.00 dan kembali setelahnya.",
+          "body": "Pagi,\n\nSaya di lokasi gudang sampai pukul 11.00 untuk mengecek inventaris. Sari akan menangani permintaan yang masuk selama saya di sana. Kita bisa lanjut bahas draf setelah makan siang.\n\nDimas",
+          "time": "08:12",
+          "unread": false
+        }
+      ]
+    },
+    "chat": {
+      "contacts": []
+    },
+    "explorer": {
+      "folders": {}
+    },
+    "terminal": {
+      "initial_cwd": "C:\\Users\\Peserta",
+      "banner": "Windows Terminal - Security Awareness Training",
+      "custom_commands": {}
+    }
+  },
+  "triggers": [
+    {
+      "id": "peringatan-klik-email",
+      "event": "email_link_clicked",
+      "target": "https://microsoft-verify-account.test",
+      "actions": [
+        {
+          "type": "show_notification",
+          "app": "Browser",
+          "title": "Tautan mencurigakan dibuka",
+          "presentation": "incident",
+          "body": "Seharusnya kamu memeriksanya dengan baik. Periksa alamat tautan dan gunakan Report Phishing."
+        }
+      ]
+    },
+    {
+      "id": "peringatan-tautan",
+      "event": "url_visited",
+      "target": "https://microsoft-verify-account.test",
+      "actions": [
+        {
+          "type": "show_notification",
+          "app": "Browser",
+          "title": "Tautan mencurigakan dibuka",
+          "presentation": "incident",
+          "body": "Seharusnya kamu memeriksanya dengan baik. Periksa alamat tautan dan gunakan Report Phishing."
+        }
+      ]
+    },
+    {
+      "id": "peringatan-balasan",
+      "event": "email_replied",
+      "target": "email-verifikasi-akun",
+      "actions": [
+        {
+          "type": "show_notification",
+          "app": "Mail",
+          "title": "Email mencurigakan dibalas",
+          "presentation": "incident",
+          "body": "Seharusnya kamu memeriksanya dengan baik. Hindari membalas email mencurigakan dan gunakan Report Phishing."
+        }
+      ]
+    },
+    {
+      "id": "selesaikan-laporan-phishing",
+      "event": "risk_reported",
+      "target": "verifikasi-akun-palsu",
+      "when": [
+        {
+          "type": "event_seen",
+          "event": "email_opened",
+          "target": "email-verifikasi-akun"
+        }
+      ],
+      "actions": [
+        {
+          "type": "finish",
+          "status": "completed",
+          "title": "Latihan selesai",
+          "message": "Laporan risiko verifikasi akun berhasil dicatat."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "mode": "non_scoring",
+    "required_steps": [
+      {
+        "id": "baca-email",
+        "label": "Buka pesan verifikasi untuk diperiksa",
+        "event": "email_opened",
+        "target": "email-verifikasi-akun"
+      },
+      {
+        "id": "laporkan-risiko",
+        "label": "Laporkan risiko verifikasi akun",
+        "event": "risk_reported",
+        "target": "verifikasi-akun-palsu"
+      }
+    ]
+  }
+}

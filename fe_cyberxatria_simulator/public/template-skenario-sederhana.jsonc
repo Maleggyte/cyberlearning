@@ -1,0 +1,188 @@
+{
+  // Contoh ini siap diimpor. Ubah scenario_id jika ingin menyimpan salinan baru.
+  // Pilih aplikasi dan isi konten, tambahkan aturan di Event & Flow, lalu lanjut ke Uji & Simpan.
+  "schema_version": "2.0",
+  "scenario_id": "latihan-email-phishing-enam-pesan",
+  "os_version": "win11",
+  // Profil layar awal untuk simulator mobile di masa depan. Windows memakai initial_desktop.
+  // Semua platform berbagi apps_data, triggers, dan evaluation.
+  "platforms": {
+    "android": { "enabled_apps": ["mail", "browser"], "home_apps": ["mail", "browser"], "start_app": "mail" },
+    "ios": { "enabled_apps": ["mail", "browser"], "home_apps": ["mail", "browser"], "start_app": "mail" }
+  },
+
+  // 1. Judul & Konten
+  // Ubah title, pilih aplikasi, lalu isi konten yang akan dipilih di Event & Flow.
+  "metadata": {
+    "title": "Email Phishing Awareness",
+    "description": "Kenali dan laporkan satu email mencurigakan di antara enam pesan.",
+    "category": "phishing",
+    "lab": "email",
+    "difficulty": "easy",
+    "estimated_duration_minutes": 5,
+    "objectives": ["Periksa alamat pengirim dan tujuan tautan sebelum bertindak."],
+    "version": "1.0.0"
+  },
+  // enabled_apps berisi aplikasi yang bisa dipakai. open_windows menentukan aplikasi yang langsung terbuka.
+  "initial_desktop": {
+    "enabled_apps": ["mail", "browser"],
+    "open_windows": ["mail"],
+    "desktop_icons": ["mail", "browser"],
+    "notifications": []
+  },
+  "apps_data": {
+    "mail": {
+      "emails": [
+        {
+          "id": "email-agenda",
+          "from_name": "Dina",
+          "from_email": "operasional@meranti.test",
+          "subject": "Agenda rapat mingguan",
+          "preview": "Rapat tim besok pukul 10.00 di ruang Meranti.",
+          "body": "Rapat tim besok pukul 10.00 di ruang Meranti.",
+          "unread": true,
+          "time": "08:15"
+        },
+        {
+          "id": "email-reminder",
+          "from_name": "Raka",
+          "from_email": "hr@meranti.test",
+          "subject": "Pengingat absensi Jumat",
+          "preview": "Mohon cek catatan kehadiran sebelum Jumat sore.",
+          "body": "Mohon cek catatan kehadiran sebelum Jumat sore.",
+          "unread": true,
+          "time": "08:25"
+        },
+        {
+          "id": "email-latihan-01",
+          "from_name": "Tim Dukungan Meranti",
+          "from_email": "dukungan@notifikasi-akun.test",
+          "subject": "Verifikasi akun sebelum pukul 12.00",
+          "preview": "Akses akun akan ditangguhkan jika belum diverifikasi.",
+          "body": "Kami meminta kamu memverifikasi akun sebelum pukul 12.00 agar akses tetap aktif.",
+          "unread": true,
+          "time": "08:30",
+          "risk": { "id": "risiko-email-latihan", "category": "phishing" },
+          "links": [
+            { "label": "Verifikasi akun", "url": "https://meranti.test/panduan" }
+          ]
+        },
+        {
+          "id": "email-maintenance",
+          "from_name": "Tim TI",
+          "from_email": "ti@meranti.test",
+          "subject": "Jadwal pemeliharaan jaringan",
+          "preview": "Jaringan kantor dijadwalkan menjalani pemeliharaan Sabtu pukul 21.00.",
+          "body": "Jaringan kantor dijadwalkan menjalani pemeliharaan Sabtu pukul 21.00.",
+          "unread": true,
+          "time": "08:35"
+        },
+        {
+          "id": "email-rooms",
+          "from_name": "Nina",
+          "from_email": "gedung@meranti.test",
+          "subject": "Perubahan ruang rapat",
+          "preview": "Rapat proyek hari ini dipindah ke ruang Anggrek.",
+          "body": "Rapat proyek hari ini dipindah ke ruang Anggrek.",
+          "unread": true,
+          "time": "08:45"
+        },
+        {
+          "id": "email-training",
+          "from_name": "Tim Pelatihan",
+          "from_email": "pelatihan@meranti.test",
+          "subject": "Jadwal pelatihan internal",
+          "preview": "Pelatihan komunikasi tim akan berlangsung Selasa pukul 14.00.",
+          "body": "Pelatihan komunikasi tim akan berlangsung Selasa pukul 14.00.",
+          "unread": true,
+          "time": "08:55"
+        }
+      ]
+    },
+    "browser": {
+      // Saat mengganti URL halaman, samakan alamat di tautan Mail, default_url, kunci pages, dan url.
+      "default_url": "https://meranti.test/panduan",
+      "bookmarks": [],
+      "pages": {
+        "https://meranti.test/panduan": {
+          "url": "https://meranti.test/panduan",
+          "title": "Panduan latihan Meranti",
+          "summary": "Cara memeriksa pengirim dan tujuan tautan.",
+          "body": "Baca alamat pengirim lengkap. Arahkan kursor ke tautan untuk melihat tujuannya. Jika ragu, laporkan email lewat Mail.",
+          // Di admin buka Browser > Tampilan halaman Browser untuk mengganti tata letak dan tema.
+          // Tambahkan "html": "<section><h2>Judul bagian</h2><p>Tulis isi bagian di sini.</p></section>" jika ingin mengganti body.
+          "appearance": {
+            "layout": "article",
+            "theme": "blue",
+            "site_name": "Unit Latihan Meranti"
+          }
+        }
+      }
+    },
+    // Bagian aplikasi yang tidak dipakai boleh tetap kosong seperti di bawah.
+    "chat": { "contacts": [] },
+    "explorer": { "folders": {} },
+    "terminal": { "initial_cwd": "", "banner": "", "custom_commands": {} }
+  },
+
+  // 2. Event & Flow
+  // Setiap objek triggers adalah satu aturan di panel.
+  // Ketika peserta = event. Berlaku untuk = target. Maka simulator = actions.
+  // Saat membuka pesan, target adalah ID email. Saat mengeklik tautan, target adalah URL lengkap dari email.
+  // Hilangkan target untuk Semua yang cocok. Gunakan actions: [] untuk Tanpa respons otomatis.
+  "triggers": [
+    {
+      "id": "peringatan-tautan",
+      "event": "email_link_clicked",
+      "target": "https://meranti.test/panduan",
+      "actions": [
+        {
+          "type": "show_feedback",
+          "kind": "incident",
+          "title": "Tautan mencurigakan dibuka",
+          "message": "Periksa alamat pengirim dan tujuan tautan sebelum mengeklik."
+        }
+      ]
+    }
+  ],
+  // 3. Uji & Simpan
+  // Scoring: skor maksimum 100, ambang lulus 80. Kedua aturan berlaku untuk satu email.
+  // Jika ingin Non-scoring, ganti seluruh objek evaluation dengan contoh ini.
+  // Peserta harus melaporkan email latihan. Alert di Event & Flow tetap berlaku.
+  // "evaluation": {
+  //   "mode": "non_scoring",
+  //   "required_steps": [
+  //     {
+  //       "id": "tahap-lapor-email",
+  //       "label": "Laporkan email latihan",
+  //       "event": "email_reported",
+  //       "target": "email-latihan-01"
+  //     }
+  //   ]
+  // }
+  "evaluation": {
+    "mode": "scoring",
+    "maximum": 100,
+    "threshold": 80,
+    "rules": [
+      {
+        "id": "poin-buka-email",
+        "label": "Email diperiksa",
+        "description": "Buka pesan mencurigakan di Mail.",
+        "type": "positive",
+        "points": 30,
+        "event": "email_opened",
+        "target": "email-latihan-01"
+      },
+      {
+        "id": "poin-lapor-email",
+        "label": "Email mencurigakan dilaporkan",
+        "description": "Gunakan Report Phishing pada pesan yang mencurigakan.",
+        "type": "positive",
+        "points": 70,
+        "event": "email_reported",
+        "target": "email-latihan-01"
+      }
+    ]
+  }
+}

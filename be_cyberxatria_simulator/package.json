@@ -1,0 +1,25 @@
+{
+	"name": "be-cyberxatria-simulator",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "node browser/local.mjs",
+		"start": "node browser/server.mjs",
+		"test": "node --test test/scenario.test.cjs",
+		"cf-typegen": "wrangler types",
+		"install:app": "npm ci --legacy-peer-deps && npm --prefix browser ci",
+		"dev:api": "wrangler dev",
+		"deploy:api": "wrangler deploy"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-plugin": "^1.4.3",
+		"@types/express": "^5.0.6",
+		"typescript": "^5.5.2",
+		"vitest": "~5.0.3",
+		"wrangler": "^4"
+	},
+	"dependencies": {
+		"express": "^5.3.0"
+	}
+}

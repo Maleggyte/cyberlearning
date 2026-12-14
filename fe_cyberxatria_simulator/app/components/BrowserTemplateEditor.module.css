@@ -1,0 +1,80 @@
+.dialog {
+  width: min(1040px, calc(100% - 32px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #475361;
+  border-radius: 12px;
+  background: #1b222c;
+  color: #edf2f8;
+  color-scheme: dark;
+  font-size: 14px;
+  box-shadow: 0 20px 60px #0008;
+}
+.dialog::backdrop { background: #101720a8; }
+.header, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+}
+.header { border-bottom: 1px solid #394453; }
+.header h2 { margin: 0; font-size: 17px; font-weight: 650; }
+.header p { margin: 3px 0 0; color: #adbaca; font-size: 12px; }
+.columns { display: grid; grid-template-columns: minmax(240px, .95fr) minmax(0, 1.6fr); min-height: 300px; }
+.fields { display: grid; gap: 11px; align-content: start; padding: 17px; border-inline-end: 1px solid #394453; }
+.fields label { display: grid; min-width: 0; gap: 5px; }
+.fields :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #465567;
+  border-radius: 5px;
+  background: #252f3e;
+  color: #edf2f8;
+  font: inherit;
+}
+.fields input::placeholder { color: #a4b3c5; }
+.fields textarea { resize: vertical; }
+.fields fieldset { min-width: 0; margin: 0; padding: 6px 0 0; border: 0; }
+.fields legend { padding: 0; }
+.row, .palette { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.palette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.palette label { font-size: 12px; line-height: 1.25; }
+.palette input { height: 30px; padding: 3px; cursor: pointer; }
+.fields summary { cursor: pointer; }
+.details, .section { display: grid; gap: 8px; }
+.details { margin-top: 8px; }
+.section { padding: 8px; border: 1px solid #394453; border-radius: 5px; }
+.preview { min-width: 0; margin: 17px; overflow: hidden; border: 1px solid #475361; border-radius: 8px; background: #f8fafc; }
+.previewBar, .address { background: #263241; color: #edf2f8; }
+.previewBar { display: flex; justify-content: space-between; align-items: center; gap: 7px; padding: 6px 9px; min-height: 36px; }
+.views { display: flex; gap: 4px; }
+.address { margin: 0; padding: 4px 9px; border-top: 1px solid #475361; font: 11px/1.5 Consolas, monospace; overflow-wrap: anywhere; }
+.viewport { container-type: inline-size; height: min(63dvh, 600px); min-height: 200px; overflow: auto; font-size: 13px; }
+.viewport > div { height: 100%; }
+.footer { position: sticky; bottom: 0; justify-content: end; border-top: 1px solid #394453; background: #1b222c; }
+.footer p { margin: 0 auto 0 0; color: #ffb9b3; }
+.footer > div { display: flex; gap: 8px; flex: none; }
+.dialog :is(.footer button, .views button, .close, .textButton) {
+  width: fit-content;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: inherit;
+  cursor: pointer;
+}
+.dialog .footer button { border-color: #475361; }
+.dialog .primary { background: #93ceff; border-color: #93ceff; color: #12253a; font-weight: 650; }
+.dialog .primary:hover { background: #b5dfff; }
+.dialog :is(.footer button:not(.primary), .views button, .close, .textButton):hover, .views button[aria-pressed='true'] { background: #39495c; }
+.dialog .textButton { padding-inline: 3px; color: #a9d8ff; }
+.dialog :focus-visible { outline: 2px solid #93ceff; outline-offset: 2px; }
+
+@media (max-width: 690px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .fields { border-inline-end: 0; }
+  .footer { flex-wrap: wrap; }
+}

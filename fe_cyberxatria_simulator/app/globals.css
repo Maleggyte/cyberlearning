@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+.window-resize-handle {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+
+.window-resize-handle[data-resize-edge="n"],
+.window-resize-handle[data-resize-edge="s"] {
+  right: 12px;
+  left: 12px;
+  height: 5px;
+  cursor: ns-resize;
+}
+
+.window-resize-handle[data-resize-edge="e"],
+.window-resize-handle[data-resize-edge="w"] {
+  top: 12px;
+  bottom: 12px;
+  width: 5px;
+  cursor: ew-resize;
+}
+
+.window-resize-handle[data-resize-edge^="n"] { top: 0; }
+.window-resize-handle[data-resize-edge^="s"] { bottom: 0; }
+.window-resize-handle[data-resize-edge$="w"] { left: 0; }
+.window-resize-handle[data-resize-edge$="e"] { right: 0; }
+
+.window-resize-handle[data-resize-edge="nw"],
+.window-resize-handle[data-resize-edge="se"],
+.window-resize-handle[data-resize-edge="ne"],
+.window-resize-handle[data-resize-edge="sw"] {
+  width: 12px;
+  height: 12px;
+}
+
+.window-resize-handle[data-resize-edge="nw"],
+.window-resize-handle[data-resize-edge="se"] { cursor: nwse-resize; }
+
+.window-resize-handle[data-resize-edge="ne"],
+.window-resize-handle[data-resize-edge="sw"] { cursor: nesw-resize; }
+
+.taskbar-preview {
+  --preview-width: min(240px, calc(100vw - 16px));
+  position: absolute;
+  bottom: 100%;
+  left: clamp(8px, calc(var(--preview-center) - var(--preview-width) / 2), calc(100% - var(--preview-width) - 8px));
+  width: var(--preview-width);
+  padding-bottom: 8px;
+  z-index: 1;
+}
+
+.taskbar-preview-card {
+  position: relative;
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 10px;
+  background: #262931;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+}
+
+.taskbar-preview[data-skin="win10"] .taskbar-preview-card {
+  border-radius: 2px;
+  background: #252525;
+}
+
+.taskbar-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px 8px;
+  color: #f5f6fa;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.taskbar-preview-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.taskbar-preview-thumbnail {
+  position: relative;
+  height: 132px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #14161b;
+}
+
+.taskbar-preview-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.taskbar-preview-open:hover,
+.taskbar-preview-open:focus-visible {
+  box-shadow: inset 0 0 0 1px #60cdff;
+}
+
+/* ===== Authentic Windows Fluent Physics ===== */
+@keyframes win11StartIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(28px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes win11StartOut {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px) scale(0.98);
+  }
+}
+
+@keyframes win10StartIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes win10StartOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes win11FlyoutUpIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes win11FlyoutUpOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes win10ActionIn {
+  0% {
+    opacity: 0;
+    transform: translateX(360px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes win10ActionOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(360px);
+  }
+}
+
+@keyframes winOpen11 {
+  0% {
+    opacity: 0;
+    transform: scale(0.93) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes winClose11 {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.93) translateY(8px);
+  }
+}
+
+@keyframes winMinimize {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.84) translateY(48px);
+  }
+}
+
+@keyframes winOpen10 {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tactile Windows button press micro-interactions */
+.win-btn-press {
+  transition: transform 110ms cubic-bezier(0.1, 0.9, 0.2, 1), background-color 120ms ease, opacity 120ms ease;
+}
+.win-btn-press:active {
+  transform: scale(0.98);
+}
+
+.win-taskbar-icon {
+  transition: transform 120ms cubic-bezier(0.1, 0.9, 0.2, 1), background-color 120ms ease;
+}
+.win-taskbar-icon:active svg,
+.win-taskbar-icon:active span {
+  transform: scale(0.96);
+  transition: transform 90ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win-btn-press, .win-taskbar-icon, .win-taskbar-icon:active :is(svg, span) {
+    transition: none;
+  }
+
+  .win-btn-press:active, .win-taskbar-icon:active :is(svg, span) {
+    transform: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.55);
+}

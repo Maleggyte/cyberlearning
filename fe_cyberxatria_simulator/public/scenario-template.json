@@ -1,0 +1,321 @@
+{
+  "$schema": "./scenario.schema.json",
+  "schema_version": "2.0",
+  "scenario_id": "latihan-keamanan-email",
+  "os_version": "win11",
+  "metadata": {
+    "lab": "email",
+    "title": "Latihan Keamanan Email MTM",
+    "description": "Periksa pesan simulasi. Verifikasi lewat bookmark Panduan Keamanan MTM di Edge sebelum membuat laporan.",
+    "category": "phishing",
+    "difficulty": "easy",
+    "estimated_duration_minutes": 5,
+    "objectives": [
+      "Buka pesan simulasi di Mail.",
+      "Buka Edge dan klik bookmark Panduan Keamanan MTM untuk memverifikasi prosedur.",
+      "Kembali ke Mail dan gunakan Report Phishing."
+    ],
+    "instructions": ["Buka email, verifikasi melalui bookmark Panduan Keamanan MTM, lalu tanggapi pesan."],
+    "expected_behavior": ["Periksa alamat pengirim.", "Verifikasi prosedur melalui portal.", "Gunakan Report Phishing."],
+    "risk_explanation": "Permintaan dari pengirim yang tidak terverifikasi dapat mengarahkan pengguna ke situs tiruan.",
+    "recommendations": ["Gunakan bookmark internal yang sudah diketahui dan laporkan pesan dari aplikasi Mail."],
+    "version": "1.0"
+  },
+  "initial_desktop": {
+    "enabled_apps": ["mail", "browser", "explorer", "chat", "terminal"],
+    "open_windows": ["mail"],
+    "focused_window": "mail",
+    "desktop_icons": ["mail", "browser", "explorer", "chat", "terminal"],
+    "notifications": []
+  },
+  "apps_data": {
+    "browser": {
+      "default_url": "https://portal.mtm.test/keamanan",
+      "live_urls": ["https://example.com/"],
+      "bookmarks": [
+        { "title": "Panduan Keamanan MTM", "url": "https://portal.mtm.test/keamanan" },
+        { "title": "Contoh web nyata", "url": "https://example.com/" }
+      ],
+      "pages": {
+        "https://portal.mtm.test/keamanan": {
+          "title": "Panduan Keamanan MTM",
+          "url": "https://portal.mtm.test/keamanan",
+          "summary": "Periksa pengirim sebelum merespons pesan.",
+          "body": "Jika pesan terlihat mencurigakan, laporkan lewat Mail. Kamu juga dapat membuka simulasi SSO dan mencoba unduhan internal.",
+          "appearance": {
+            "layout": "portal",
+            "theme": "indigo",
+            "site_name": "Pusat Bantuan MTM",
+            "require_demo_sign_in": true,
+            "colors": {
+              "accent": "#464288",
+              "background": "#F5F6FC",
+              "surface": "#FFFFFF",
+              "text": "#25263B"
+            },
+            "copy": {
+              "login_title": "Masuk ke Pusat Bantuan",
+              "login_description": "Buka panduan keamanan dan prosedur pelaporan menggunakan akun demo.",
+              "account_title": "Akun peserta",
+              "login_button": "Lanjutkan dengan akun demo"
+            },
+            "sections": [{ "heading": "Verifikasi pengirim", "text": "Bandingkan alamat email pengirim dan tujuan tautan dengan kanal resmi yang tercantum di panduan organisasi." }]
+          },
+          "links": [
+            { "label": "Buka SSO latihan", "url": "https://portal.mtm.test/sso" },
+            { "label": "Uji pengalihan internal", "url": "https://portal.mtm.test/redirect-check" },
+            { "label": "Uji peringatan sertifikat", "url": "https://portal.mtm.test/certificate-check" }
+          ],
+          "buttons": [
+            { "id": "catat-pemeriksaan", "label": "Catat pemeriksaan", "variant": "primary" }
+          ],
+          "popup": { "label": "Lihat konfirmasi latihan", "url": "https://portal.mtm.test/sso" },
+          "downloads": [{ "name": "Panduan_Keamanan.txt", "kind": "Text Document", "size": "1 KB", "modified": "30/11/2026", "content": "Periksa alamat pengirim, tujuan tautan, dan nama lengkap lampiran sebelum melanjutkan." }]
+        },
+        "https://portal.mtm.test/sso": {
+          "title": "SSO latihan MTM",
+          "url": "https://portal.mtm.test/sso",
+          "summary": "Gunakan akun demo untuk mengirim event formulir.",
+          "body": "Periksa protokol dan host di bilah alamat sebelum memilih akun demo.",
+          "form": { "id": "portal-sso-demo", "kind": "sso" },
+          "appearance": {
+            "layout": "sign-in",
+            "theme": "indigo",
+            "site_name": "Pusat Bantuan MTM",
+            "copy": { "form_title": "Masuk dengan akun demo", "form_button": "Kirim formulir latihan" }
+          }
+        },
+        "https://portal.mtm.test/redirect-check": {
+          "title": "Pengalihan internal",
+          "url": "https://portal.mtm.test/redirect-check",
+          "summary": "Rute pengalihan yang terdaftar di skenario",
+          "body": "Halaman ini mengarah ke SSO latihan.",
+          "redirect_to": "https://portal.mtm.test/sso"
+        },
+        "https://portal.mtm.test/certificate-check": {
+          "title": "Latihan peringatan sertifikat",
+          "url": "https://portal.mtm.test/certificate-check",
+          "summary": "Peringatan simulasi",
+          "body": "Jika menemukan peringatan seperti ini di luar latihan, periksa kembali alamat dan konsultasikan dengan tim TI.",
+          "warning": "certificate"
+        }
+      }
+    },
+    "mail": {
+      "emails": [
+        {
+          "id": "email-latihan-1",
+          "from_name": "Dukungan Akun MTM",
+          "from_email": "dukungan@verifikasi-mtm.test",
+          "subject": "Permintaan verifikasi akun",
+          "preview": "Kami memerlukan konfirmasi atas akun Anda.",
+          "body": "Ini pesan simulasi. Periksa alamat pengirim dan verifikasi lewat portal latihan sebelum melapor.",
+          "time": "09:00",
+          "unread": true,
+          "links": [
+            { "label": "Lanjutkan verifikasi dari email", "url": "https://verifikasi-mtm.test/verifikasi" }
+          ],
+          "buttons": [{ "id": "tanya-tim-sat", "label": "Buka percakapan Tim SAT" }],
+          "attachments": [{ "name": "Catatan_Pesan.txt", "size": "1 KB", "download": { "kind": "Text Document", "modified": "30/11/2026", "content": "Catatan latihan: pastikan tujuan tautan sesuai dengan direktori internal." } }],
+          "is_phishing": true
+        }
+      ]
+    },
+    "chat": {
+      "contacts": [{
+        "id": "tim-sat",
+        "name": "Tim SAT MTM",
+        "role": "Tim pelatihan internal",
+        "initials": "MTM",
+        "status": "online",
+        "messages": [{
+          "id": "panduan-chat",
+          "sender": "Tim SAT MTM",
+          "text": "Verifikasi permintaan melalui portal latihan. Tandai pesan jika ingin meninjaunya lagi.",
+          "time": "08:59",
+          "self": false,
+          "action_link": "https://portal.mtm.test/keamanan",
+          "buttons": [{ "id": "lihat-catatan-sat", "label": "Tampilkan catatan pelatihan" }]
+        }]
+      }]
+    },
+    "explorer": {
+      "folders": { "Documents": [], "Downloads": [] }
+    },
+    "terminal": {
+      "initial_cwd": "C:\\Users\\peserta.mtm>",
+      "banner": "Terminal latihan keamanan",
+      "custom_commands": { "cekprosedur": ["Portal resmi untuk latihan tersedia di bookmark Panduan Keamanan MTM."] }
+    }
+  },
+  "triggers": [
+    {
+      "id": "mulai-latihan",
+      "event": "scenario_started",
+      "once": true,
+      "actions": [
+        { "type": "set_flag", "key": "portal_diverifikasi", "value": false }
+      ]
+    },
+    {
+      "id": "buka-tim-sat",
+      "event": "button_clicked",
+      "target": "tanya-tim-sat",
+      "actions": [{ "type": "open_app", "app": "chat" }]
+    },
+    {
+      "id": "kirim-catatan-sat",
+      "event": "button_clicked",
+      "target": "lihat-catatan-sat",
+      "once": true,
+      "actions": [{
+        "type": "add_chat_message",
+        "contact_id": "tim-sat",
+        "message_id": "catatan-prosedur",
+        "sender": "Tim SAT MTM",
+        "text": "Periksa pengirim dan tujuan tautan, lalu gunakan kanal resmi untuk mengonfirmasi permintaan."
+      }]
+    },
+    {
+      "id": "sso-memberi-pesan",
+      "event": "form_submitted",
+      "target": "portal-sso-demo",
+      "once": true,
+      "actions": [{
+        "type": "add_chat_message",
+        "contact_id": "tim-sat",
+        "message_id": "catatan-sso",
+        "sender": "Tim SAT MTM",
+        "text": "Simulasi SSO selesai. Simpan catatan ini lalu cek folder Downloads.",
+        "attachments": [{ "name": "Catatan_SSO.txt", "kind": "Text Document", "size": "1 KB", "modified": "30/11/2026", "content": "Periksa host dan sumber permintaan sebelum menyetujui SSO." }]
+      }, { "type": "open_app", "app": "chat" }]
+    },
+    {
+      "id": "contoh-web-nyata",
+      "event": "url_visited",
+      "target": "https://example.com/",
+      "once": true,
+      "actions": [{
+        "type": "show_notification",
+        "app": "Browser latihan",
+        "title": "Kunjungan web nyata tercatat",
+        "body": "Website publik ini dimuat oleh Edge dan kunjungannya dikenali oleh skenario."
+      }]
+    },
+    {
+      "id": "verifikasi-portal",
+      "event": "url_visited",
+      "target": "https://portal.mtm.test/keamanan",
+      "once": true,
+      "actions": [
+        { "type": "set_flag", "key": "portal_diverifikasi", "value": true },
+        {
+          "type": "show_notification",
+          "app": "Edge",
+          "title": "Prosedur terverifikasi",
+          "body": "Kembali ke Mail untuk melaporkan pesan."
+        }
+      ]
+    },
+    {
+      "id": "laporan-terverifikasi",
+      "event": "email_reported",
+      "target": "email-latihan-1",
+      "when": [
+        { "type": "flag", "key": "portal_diverifikasi", "equals": true },
+        { "type": "event_seen", "event": "url_visited", "target": "https://portal.mtm.test/keamanan" },
+        { "type": "score_at_least", "points": 40 }
+      ],
+      "actions": [
+        { "type": "award_rule", "rule_id": "laporkan-email" },
+        {
+          "type": "show_notification",
+          "app": "Mail",
+          "title": "Laporan terverifikasi diterima",
+          "body": "Kamu memeriksa prosedur dan melaporkan email simulasi."
+        },
+        { "type": "finish", "status": "passed", "title": "Latihan lulus", "message": "Prosedur diperiksa sebelum pesan dilaporkan." }
+      ]
+    },
+    {
+      "id": "laporan-tanpa-verifikasi",
+      "event": "email_reported",
+      "target": "email-latihan-1",
+      "actions": [
+        { "type": "award_rule", "rule_id": "laporkan-tanpa-verifikasi" },
+        { "type": "finish", "status": "completed", "title": "Laporan diterima tanpa verifikasi", "message": "Ulangi latihan dan periksa portal lebih dulu untuk mencapai target skor." }
+      ]
+    },
+    {
+      "id": "tautan-simulasi-dibuka",
+      "event": "email_link_clicked",
+      "target": "https://verifikasi-mtm.test/verifikasi",
+      "actions": [
+        {
+          "type": "add_email",
+          "email": {
+            "id": "email-pembahasan",
+            "from_name": "Tim Latihan MTM",
+            "from_email": "latihan@mtm.test",
+            "subject": "Pembahasan latihan keamanan email",
+            "preview": "Gunakan portal resmi untuk memverifikasi instruksi.",
+            "body": "Tautan di dalam pesan adalah bagian dari simulasi. Pada percobaan berikutnya, buka portal secara terpisah.",
+            "time": "Baru saja",
+            "unread": true
+          }
+        },
+        { "type": "finish", "status": "failed", "title": "Latihan belum lulus", "message": "Baca email pembahasan, lalu gunakan Reset Scenario untuk mencoba lagi." }
+      ]
+    }
+  ],
+  "scoring_rules": {
+    "max_score": 100,
+    "passing_score": 70,
+    "rules": [
+      {
+        "id": "bonus-catatan",
+        "label": "Pemeriksaan dicatat",
+        "description": "Pelengkap dari halaman portal yang bisa dinilai hingga dua kali.",
+        "points": 5,
+        "type": "positive",
+        "event": "button_clicked",
+        "target": "catat-pemeriksaan",
+        "max_awards": 2,
+        "when": [{ "type": "score_at_most", "points": 90 }],
+        "feedback_message": "Catatan latihan diterima. Lanjutkan ke pelaporan di Mail."
+      },
+      {
+        "id": "cek-portal",
+        "label": "Prosedur diperiksa",
+        "description": "Buka halaman Panduan Keamanan MTM dari bookmark di Edge.",
+        "points": 40,
+        "type": "positive",
+        "event": "url_visited",
+        "target": "https://portal.mtm.test/keamanan"
+      },
+      {
+        "id": "laporkan-email",
+        "label": "Email dilaporkan",
+        "description": "Laporkan pesan setelah memeriksa prosedur.",
+        "points": 60,
+        "type": "positive"
+      },
+      {
+        "id": "laporkan-tanpa-verifikasi",
+        "label": "Email dilaporkan",
+        "description": "Laporkan pesan sebelum memeriksa prosedur.",
+        "points": 40,
+        "type": "positive"
+      },
+      {
+        "id": "penalti-tautan",
+        "label": "Tautan email dibuka",
+        "description": "Tautan simulasi dibuka dari Mail.",
+        "points": -40,
+        "type": "penalty",
+        "event": "email_link_clicked",
+        "target": "https://verifikasi-mtm.test/verifikasi"
+      }
+    ]
+  }
+}

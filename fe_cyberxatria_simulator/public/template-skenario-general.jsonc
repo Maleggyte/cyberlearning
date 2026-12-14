@@ -1,0 +1,222 @@
+{
+  // Mulai dari salinan kosong. Isi Platform dan Judul & Konten, lalu Event & Flow dan Uji & Simpan.
+  // Baris // adalah panduan. Aktifkan hanya contoh yang diperlukan dan sesuaikan referensinya.
+  "schema_version": "2.0",
+  // Wajib. Beri ID unik, misalnya "latihan-keamanan-01".
+  "scenario_id": "",
+  // 1. Platform. Windows memakai os_version dan initial_desktop. Pilih win11 atau win10.
+  "os_version": "win11",
+  // Profil Android dan iOS opsional. Isi enabled_apps dengan minimal satu aplikasi per profil.
+  // home_apps menentukan ikon dan urutannya. start_app menentukan aplikasi yang langsung terbuka.
+  // Pilih home_apps dan start_app dari enabled_apps. Hilangkan start_app untuk mulai dari layar utama.
+  // Contoh berikut membuka Mail lebih dahulu di Android dan layar utama lebih dahulu di iOS.
+  // Pilih aplikasi yang diperlukan untuk menyelesaikan latihan pada setiap profil aktif.
+  // Di form admin, buka Platform simulator dan Pengaturan layar awal untuk mengisi bagian ini.
+  // "platforms": {
+  //   "android": { "enabled_apps": ["mail", "browser"], "home_apps": ["mail", "browser"], "start_app": "mail" },
+  //   "ios": { "enabled_apps": ["mail", "browser"], "home_apps": ["browser", "mail"] }
+  // },
+  // 2. Judul & Konten. Satu set konten dan ID berlaku untuk semua platform.
+  "metadata": {
+    // Wajib. Isi judul yang akan dibaca peserta.
+    "title": "",
+    "description": "",
+    // Wajib. Pilih phishing, browser, download, social-engineering, incident-response, atau recovery.
+    "category": "",
+    // Wajib. Pilih easy, medium, atau hard.
+    "difficulty": "",
+    // Isi perkiraan waktu latihan dalam menit.
+    "estimated_duration_minutes": 0,
+    // Isi daftar tujuan belajar, misalnya ["Memeriksa tujuan tautan sebelum membukanya"].
+    "objectives": [],
+    // Isi dengan langkah-langkah untuk peserta.
+    "instructions": [],
+    // Opsional. Tambahkan "lab": "email" untuk mengelompokkan latihan sebagai LAB email.
+    // Jenis LAB yang tersedia: email, browser, explorer, cmd, chat, dan system.
+    "version": "1.0.0"
+  },
+  "initial_desktop": {
+    // Isi aplikasi yang bisa dipakai: mail, browser, chat, explorer, terminal, atau run.
+    // Contoh ["mail", "browser"]. Hapus field enabled_apps untuk menampilkan semua aplikasi.
+    "enabled_apps": [],
+    // Isi aplikasi yang langsung terbuka. Tambahkan "focused_window": "mail" jika Mail ada di open_windows.
+    "open_windows": [],
+    // Isi ID aplikasi yang tampil sebagai ikon desktop.
+    "desktop_icons": [],
+    // Tambahkan notifikasi dengan id, app, title, body, dan time jika diperlukan.
+    "notifications": []
+  },
+  "apps_data": {
+    // Pertahankan bagian tiap aplikasi. Isi hanya media yang dipakai untuk tujuan latihan.
+    // Media bisa dipadukan, misalnya Chat → Browser → Explorer → Terminal.
+    // Gunakan "risk": { "id": "verifikasi-palsu", "category": "phishing" } pada email,
+    // pesan Chat, halaman Browser, atau file virtual. Kategori lain: malware, social-engineering, data-exposure.
+    // Pakai ID yang sama pada item di beberapa aplikasi jika semuanya mewakili risiko yang sama.
+    // Laporan pada item bertanda risk memicu risk_reported dengan target risk.id.
+    // Gunakan is_suspicious atau pemicu terpisah jika membuka halaman atau file harus memicu peringatan.
+    "browser": {
+      // Isi URL awal jika Browser dipakai. Samakan dengan kunci halaman di pages.
+      "default_url": "",
+      // Setiap favorit memakai title dan url.
+      "bookmarks": [],
+      "pages": {
+        // Untuk membuat halaman latihan, hapus // dari objek contoh di bawah.
+        // Samakan kunci halaman dengan url, tujuan tautan dari Mail/Chat, dan target event.
+        // Event berbasis URL: url_visited, browser_link_clicked, browser_popup_opened,
+        // website_reported, warning_back, dan warning_ignored. form_submitted memakai ID form.
+        // Pakai links untuk navigasi, redirect_to untuk pengalihan, popup untuk pop-up,
+        // warning untuk peringatan browser, dan form untuk login/SSO demo.
+        // Ganti appearance.html untuk mengatur isi halaman. Isi colors dengan #RRGGBB.
+        // HTML mendukung section, div, h2, h3, h4, p, ul, ol, li, strong, em,
+        // small, blockquote, code, pre, br, dan hr. Gunakan maksimal 12.000 karakter.
+        // Gunakan tag tanpa atribut. Aksi halaman diatur lewat links, buttons, dan form.
+        // "https://portal-latihan.test/panduan": {
+        //   "url": "https://portal-latihan.test/panduan",
+        //   "title": "Judul Halaman",
+        //   "summary": "Ringkasan halaman latihan.",
+        //   "body": "Isi halaman jika appearance.html dihapus.",
+        //   "is_suspicious": false,
+        //   "risk": { "id": "risiko-portal", "category": "phishing" },
+        //   "auto_download": false,
+        //   "downloads": [],
+        //   "appearance": {
+        //     "layout": "portal",
+        //     "theme": "teal",
+        //     "site_name": "Portal Latihan",
+        //     "colors": { "accent": "#246958" },
+        //     "html": "<section><h3>Pemeriksaan alamat</h3><p>Periksa domain di bilah alamat.</p></section>"
+        //   },
+        //   "buttons": [{ "id": "konfirmasi-portal", "label": "Konfirmasi", "variant": "primary" }]
+        // }
+        // Untuk unduhan virtual, isi downloads dengan objek seperti contoh ini
+        // { "name": "Pembaruan-Latihan.exe", "kind": "Executable", "size": "48 KB", "modified": "Hari ini", "is_suspicious": true }
+        // Jika auto_download true, Browser mengunduh file virtual saat halaman latihan berhasil dibuka.
+        // Jika false atau dihapus, peserta memakai tombol unduh. File masuk ke Downloads di Explorer.
+      }
+    },
+    "mail": {
+      "emails": [
+        // Salin satu objek untuk setiap email. Beri setiap email ID yang unik.
+        // Untuk email biasa, hilangkan risk. Untuk email phishing, tambahkan
+        // "risk": { "id": "verifikasi-palsu", "category": "phishing" }
+        // Gunakan risk.id sebagai target aturan risk_reported.
+        // Event email_opened, email_reported, email_replied, dan email_deleted memakai ID email.
+        // email_link_clicked memakai URL. Tautan boleh membuka informasi, form demo, atau halaman unduhan.
+        // Untuk lampiran langsung, isi attachments dengan name, size, dan opsional is_malicious.
+        // Tambahkan download berisi kind dan modified agar bisa diunduh ke Explorer.
+        // {
+        //   "id": "email-panduan",
+        //   "from_name": "Tim Pelatihan",
+        //   "from_email": "pelatihan@portal-latihan.test",
+        //   "subject": "Panduan portal",
+        //   "preview": "Periksa alamat sebelum membuka tautan.",
+        //   "body": "Baca panduan yang tersedia di portal latihan.",
+        //   "time": "09:00",
+        //   "unread": true,
+        //   "links": [{ "label": "Buka Portal", "url": "https://portal-latihan.test/panduan" }]
+        // }
+      ]
+    },
+    "chat": {
+      // Setiap kontak memakai id, name, role, initials, status, dan messages.
+      // Pilih status online, away, atau offline. Isi messages dengan id, sender, text, time, dan self.
+      // chat_opened dan chat_replied memakai ID kontak. chat_flagged dan chat_reported memakai ID pesan.
+      // action_link membuka Browser dengan chat_link_clicked. attachments dapat diunduh ke Explorer.
+      // Gunakan add_chat_message pada triggers untuk mengirim pesan sesuai tindakan peserta.
+      "contacts": []
+    },
+    "explorer": {
+      // Gunakan path folder sebagai kunci. Setiap file memakai name, kind, size, dan modified.
+      // Gunakan folder Downloads untuk hasil unduhan latihan.
+      // file_downloaded, file_opened, file_inspected, dan file_reported memakai nama file.
+      // preview dapat memuat isi virtual dokumen, spreadsheet, presentasi, atau gambar.
+      "folders": {}
+    },
+    "terminal": {
+      // Untuk direktori Windows, tulis backslash ganda di JSON. Contoh "C:\\Users\\Peserta".
+      "initial_cwd": "",
+      "banner": "",
+      // Gunakan perintah sebagai kunci dan daftar keluaran simulasi sebagai nilai.
+      // terminal_command memakai ID perintah, misalnya statusendpoint.
+      // Run membuka aplikasi simulator seperti cmd atau explorer. Gunakan app_opened untuk peluncuran aplikasi.
+      "custom_commands": {}
+    }
+    // Opsional. Tambahkan security dengan settings dan activities untuk simulasi pengaturan keamanan.
+    // settings memakai id, label, description, enabled. activities memakai id, title, detail.
+    // security_checked dan security_reported memakai ID item.
+    // security_changed memakai ID pengaturan dengan akhiran :on atau :off.
+  },
+  "triggers": [
+    // 3. Event & Flow. Gunakan event dan target yang sama, baik peserta mengeklik maupun mengetuk.
+    // Satu aturan panel = satu objek triggers dengan id unik.
+    // Ketika peserta = event. Berlaku untuk = target. Maka simulator = actions.
+    // Tanpa target berarti Semua yang cocok. actions: [] berarti Tanpa respons otomatis.
+    // Untuk prasyarat atau respons tambahan, buka Opsi lanjutan di baris aturan.
+    // Gunakan pemicu yang sama di kedua mode. Untuk tautan berisiko, set is_suspicious: true di halaman tujuan.
+    // Gunakan email_link_clicked atau chat_link_clicked untuk merespons klik dari aplikasi asal.
+    // Gunakan url_visited untuk merespons halaman yang dimuat di Browser, termasuk dari address bar.
+    // Pilihan Tampilkan alert virus memakai show_feedback dengan kind incident.
+    // Contoh berikut berlaku saat peserta mengeklik URL tertentu dari Mail.
+    // {
+    //   "id": "simulasi-insiden",
+    //   "event": "email_link_clicked",
+    //   "target": "https://portal-latihan.test/panduan",
+    //   "actions": [{ "type": "show_feedback", "kind": "incident", "title": "Tautan mencurigakan dibuka", "message": "Periksa alamat tautan sebelum mengeklik." }]
+    // }
+    // Untuk latihan unduhan, gunakan file_downloaded saat file masuk ke Downloads.
+    // Gunakan file_inspected atau file_reported bila langkah yang benar adalah memeriksa atau melaporkan file.
+    // Jika membuka file virtual yang ditandai berisiko adalah langkah salah, gunakan file_opened.
+    // button_clicked berlaku untuk ID tombol yang didefinisikan di Mail, Chat, atau halaman Browser.
+    // {
+    //   "id": "notifikasi-konfirmasi",
+    //   "event": "button_clicked",
+    //   "target": "konfirmasi-portal",
+    //   "actions": [{ "type": "show_notification", "app": "Browser", "title": "Selesai", "body": "Pemeriksaan tercatat." }]
+    // }
+    // Contoh menyelesaikan latihan tanpa poin setelah peserta mengonfirmasi portal.
+    // {
+    //   "id": "selesaikan-pemeriksaan",
+    //   "event": "button_clicked",
+    //   "target": "konfirmasi-portal",
+    //   "when": [{ "type": "event_seen", "event": "url_visited", "target": "https://portal-latihan.test/panduan" }],
+    //   "actions": [{ "type": "finish", "status": "completed", "title": "Pemeriksaan selesai" }]
+    // }
+  ],
+  "evaluation": {
+    // 4. Uji & Simpan. Pilih satu mode yang dipakai semua platform.
+    // Gunakan objek evaluation saja. scoring_rules adalah format lama dan tidak boleh digabung dengan evaluation.
+    // Pilih scoring untuk latihan berpoin. Pilih non_scoring untuk latihan berdasarkan tindakan.
+    // Untuk non_scoring, isi required_steps dan hapus maximum, threshold, serta rules.
+    // Pada mode non_scoring, tambahkan minimal satu tahap wajib sebelum menyimpan di Admin Panel.
+    // Tahap yang baru selesai memunculkan toast Langkah Benar tanpa poin.
+    // Untuk scoring, isi maximum, threshold, serta rules. required_steps boleh dihapus.
+    // Gunakan triggers dengan event_seen atau flag untuk menentukan hasil tanpa poin.
+    // Kondisi score_at_least dan score_at_most serta aksi award_rule khusus untuk mode scoring.
+    "mode": "scoring",
+    // Contoh Non-scoring: ganti seluruh evaluation dengan objek berikut.
+    // { "mode": "non_scoring", "required_steps": [
+    //   { "id": "buka-panduan", "label": "Buka panduan portal", "event": "url_visited", "target": "https://portal-latihan.test/panduan" }
+    // ] }
+    // Untuk tahap pelaporan lintas aplikasi, gunakan event risk_reported dengan target risk.id.
+    // Batas maksimum dan ambang lulus pada mode scoring.
+    "maximum": 100,
+    "threshold": 70,
+    "rules": [
+      // Untuk langkah benar, gunakan type positive dan isi jumlah poin.
+      // Poin yang benar-benar bertambah muncul di kanan bawah. Ubah feedback_message untuk menambahkan penjelasan.
+      // Untuk langkah salah, gunakan type penalty dengan points 0 jika ingin menampilkan umpan balik.
+      // Samakan target dengan tindakan terkait. url_visited memakai URL, button_clicked memakai ID tombol,
+      // dan email_reported memakai ID email.
+      // Ganti event dengan risk_reported dan target dengan risk.id untuk aturan laporan lintas aplikasi.
+      // {
+      //   "id": "poin-buka-panduan",
+      //   "label": "Panduan dibuka",
+      //   "description": "Peserta membuka halaman panduan.",
+      //   "points": 40,
+      //   "type": "positive",
+      //   "event": "url_visited",
+      //   "target": "https://portal-latihan.test/panduan"
+      // }
+    ]
+  }
+}

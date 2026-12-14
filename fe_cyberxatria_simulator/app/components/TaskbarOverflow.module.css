@@ -1,0 +1,11 @@
+.container { position: relative; display: flex; align-items: center; }
+.toggle { display: grid; place-items: center; width: 27px; height: 35px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #d9e3f2; cursor: pointer; }
+.toggle svg { width: 13px; transform: rotate(180deg); }
+.toggle[aria-expanded='true'] svg { transform: none; }
+.toggle:hover, .toggle[aria-expanded='true'] { background: #ffffff22; }
+.flyout { position: absolute; bottom: calc(100% + 8px); inset-inline-end: 0; display: grid; gap: 2px; width: 163px; padding: 5px; border: 1px solid #49576a; border-radius: 8px; background: #252f3f; box-shadow: 0 5px 20px #0008; color: #ecf3ff; }
+.flyout button { display: flex; align-items: center; gap: 7px; padding: 5px; border: 0; border-radius: 5px; background: transparent; color: inherit; font: 12px 'Segoe UI', system-ui, sans-serif; text-align: start; cursor: pointer; }
+.flyout button:hover { background: #3a4a62; }
+.container button:focus-visible { outline: 2px solid #a7cdff; outline-offset: -2px; }
+.showDesktop { flex: none; padding: 0; border: 0; background: transparent; }
+.showDesktop:focus-visible { outline: 1px solid #a7cdff; outline-offset: 1px; }

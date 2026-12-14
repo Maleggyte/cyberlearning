@@ -1,0 +1,3 @@
+.group { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 6px; }
+.group .button { min-height: 30px; border-color: var(--control-line, #7d7d7d40); overflow-wrap: anywhere; }
+.group .button[data-variant='primary'] { color: var(--control-link, #396da2); border-color: currentColor; font-weight: 600; }

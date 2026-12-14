@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "windows-os-simulator-backend",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-25",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"observability": {
+		"enabled": true
+	}
+}

@@ -1,0 +1,27 @@
+WINDOWS WEB OS SIMULATOR - Windows 10/11 x64
+
+1. Klik kanan file ZIP dan pilih Extract All / Ekstrak Semua.
+2. Buka folder hasil ekstrak, lalu jalankan SatSimulator.exe.
+3. Di halaman masuk, klik Isi otomatis, lalu Masuk untuk akun demo MTM.
+4. Klik LAB, pilih kategori dan skenario, lalu klik Mulai skenario.
+   Setelah latihan, klik Selesaikan LAB untuk melihat skor, aktivitas,
+   kesalahan, risiko, dan rekomendasi.
+
+Folder hasil ekstrak harus tetap lengkap. Frontend dan API latihan sudah
+ikut di dalam paket dan dimulai otomatis oleh SatSimulator.exe. Kamu bisa
+menutup simulator lewat tombol X di jendela utama.
+
+Program memakai Microsoft Edge WebView2 Runtime. Jika Windows menampilkan
+pesan bahwa runtime belum terpasang, gunakan Evergreen Runtime dari Microsoft:
+https://developer.microsoft.com/microsoft-edge/webview2/#download-section
+
+Desktop, skenario bawaan, CMD, File Explorer, dan API sesi berjalan secara
+lokal. Situs publik yang dibuka di Browser simulator memakai internet dari
+komputer penerima. Paket dapat digunakan dari jaringan yang berbeda.
+
+Sesi latihan dan log API berlaku untuk satu kali aplikasi berjalan. Preferensi
+dan skenario JSON yang diimpor disimpan di profil simulator komputer penerima.
+Untuk membagikan skenario yang kamu impor sendiri, sertakan file JSON aslinya.
+
+Paket ini dijalankan sebagai aplikasi Windows tanpa installer. Lisensi runtime
+dan dependensi yang disertakan tersedia di folder licenses.

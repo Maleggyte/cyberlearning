@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "",
+  "os_version": "win11",
+  "platforms": {
+    "android": {
+      "enabled_apps": [],
+      "home_apps": []
+    },
+    "ios": {
+      "enabled_apps": [],
+      "home_apps": []
+    }
+  },
+  "metadata": {
+    "title": "",
+    "description": "",
+    "category": "",
+    "difficulty": "easy",
+    "estimated_duration_minutes": 0,
+    "objectives": [],
+    "version": "1.0.0"
+  },
+  "initial_desktop": {
+    "enabled_apps": [],
+    "open_windows": [],
+    "desktop_icons": [],
+    "notifications": []
+  },
+  "apps_data": {
+    "mail": {
+      "emails": []
+    },
+    "browser": {
+      "default_url": "",
+      "bookmarks": [],
+      "pages": {}
+    },
+    "chat": {
+      "contacts": []
+    },
+    "explorer": {
+      "folders": {}
+    },
+    "terminal": {
+      "initial_cwd": "",
+      "banner": "",
+      "custom_commands": {}
+    }
+  },
+  "triggers": [],
+  "evaluation": {
+    "mode": "scoring",
+    "maximum": 100,
+    "threshold": 70,
+    "rules": []
+  }
+}

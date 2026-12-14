@@ -1,0 +1,132 @@
+.theme {
+  --control-text: #e5e5e5;
+  --control-muted: #b8b8b8;
+  --control-line: #ffffff20;
+  --control-hover: #ffffff0e;
+  --control-active: #ffffff1b;
+  --control-selected: #ffffff16;
+  --control-focus: #88bafa;
+  --control-link: #a3c9f4;
+  --control-danger: #f0a4a4;
+  --control-danger-hover: #ee77771a;
+  --control-radius: 4px;
+}
+
+.theme[data-skin='win10'] {
+  --control-text: #252525;
+  --control-muted: #5d5d5d;
+  --control-line: #00000024;
+  --control-hover: #0000000a;
+  --control-active: #00000015;
+  --control-selected: #ddeaf8;
+  --control-focus: #1b60a7;
+  --control-link: #225b96;
+  --control-danger: #9f282b;
+  --control-danger-hover: #aa363614;
+  --control-radius: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius, 4px);
+  background: transparent;
+  color: var(--control-text, inherit);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 125ms ease-out, color 125ms ease-out, border-color 125ms ease-out;
+}
+
+.button svg, .attachment svg {
+  flex: none;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--control-hover, #7d7d7d20);
+}
+
+.button:active:not(:disabled), .button[aria-pressed='true'] {
+  background: var(--control-active, #7d7d7d36);
+}
+
+.button:disabled {
+  color: var(--control-muted, inherit);
+  cursor: default;
+}
+
+.button.danger:hover:not(:disabled) {
+  background: var(--control-danger-hover, #ee77771a);
+  color: var(--control-danger, #ecabab);
+}
+
+.button.primary {
+  border-color: var(--control-line);
+}
+
+.button.primary:disabled {
+  opacity: .65;
+}
+
+.iconOnly {
+  width: 28px;
+  flex: none;
+  padding: 0;
+}
+
+.button:focus-visible, .attachment:focus-visible {
+  outline: 2px solid var(--control-focus, #609cdf);
+  outline-offset: -2px;
+}
+
+.attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--control-text);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 125ms ease-out;
+}
+
+.attachment:hover:not(:disabled) {
+  background: var(--control-hover);
+}
+
+.attachment:active:not(:disabled) {
+  background: var(--control-active);
+}
+
+.attachment:disabled {
+  cursor: default;
+}
+
+.fileName, .fileDetails {
+  display: block;
+  font-size: 12px;
+}
+
+.fileDetails {
+  color: var(--control-muted);
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .attachment {
+    transition: none;
+  }
+}

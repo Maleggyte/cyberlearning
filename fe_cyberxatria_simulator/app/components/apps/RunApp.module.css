@@ -1,0 +1,13 @@
+.run { display: grid; gap: 8px; height: 100%; padding: 10px 13px; background: #202936; color: var(--control-text); font: 12px/1.35 'Segoe UI', system-ui, sans-serif; }
+.run[data-skin='win10'] { background: #f2f6fb; }
+.description, .field, .actions { display: flex; align-items: center; gap: 8px; }
+.description p, .error { margin: 0; }
+.field label { min-width: 32px; }
+.field input { flex: 1; min-width: 0; height: 27px; padding: 3px 7px; border: 1px solid var(--control-line); border-radius: 5px; background: #151c27; color: inherit; }
+[data-skin='win10'] .field input { background: white; }
+.field input:focus-visible { outline: 2px solid var(--control-focus); outline-offset: -2px; }
+.error { color: var(--control-danger); text-align: start; }
+.actions { justify-content: flex-end; align-self: end; }
+.actions button { min-width: 67px; border-color: var(--control-line); }
+.actions .launch { background: #215fae; color: #fff; }
+.actions .launch:hover:not(:disabled) { background: #174d93; }

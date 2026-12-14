@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "template-general-sat",
+  "os_version": "win11",
+  "metadata": {
+    "lab": "browser",
+    "title": "Pemeriksaan Portal Internal",
+    "description": "Periksa alamat portal latihan yang dikirim lewat email, lalu konfirmasi setelah membaca panduannya.",
+    "category": "browser",
+    "difficulty": "easy",
+    "estimated_duration_minutes": 5,
+    "objectives": [
+      "Memeriksa tujuan tautan sebelum membuka halaman.",
+      "Membaca panduan dan mengonfirmasi pemeriksaan di portal."
+    ],
+    "instructions": [
+      "Buka email Panduan pemeriksaan portal.",
+      "Arahkan kursor ke tautan dan periksa alamat portal latihan.",
+      "Buka portal, baca panduan, lalu pilih Saya sudah memeriksa."
+    ],
+    "version": "1.0.0"
+  },
+  "initial_desktop": {
+    "enabled_apps": ["mail", "browser"],
+    "open_windows": ["mail"],
+    "focused_window": "mail",
+    "desktop_icons": ["mail", "browser"],
+    "notifications": []
+  },
+  "apps_data": {
+    "browser": {
+      "default_url": "https://portal-latihan.test/panduan",
+      "bookmarks": [
+        {
+          "title": "Portal Latihan",
+          "url": "https://portal-latihan.test/panduan"
+        }
+      ],
+      "pages": {
+        "https://portal-latihan.test/panduan": {
+          "title": "Panduan Pemeriksaan Tautan",
+          "url": "https://portal-latihan.test/panduan",
+          "summary": "Periksa alamat dan tujuan halaman sebelum melanjutkan.",
+          "body": "Periksa ejaan domain, kenali pengirim, dan konfirmasi permintaan yang tidak biasa.",
+          "appearance": {
+            "layout": "portal",
+            "site_name": "Portal Latihan SAT",
+            "theme": "teal",
+            "colors": {
+              "accent": "#246958",
+              "background": "#F3F7F6",
+              "surface": "#FFFFFF",
+              "text": "#20372F"
+            },
+            "html": "<section><h3>Yang perlu diperiksa</h3><p>Bandingkan alamat halaman dengan alamat yang kamu kenal.</p><ul><li>Periksa ejaan domain pada bilah alamat.</li><li>Pastikan tautan sesuai dengan konteks email.</li><li>Konfirmasi permintaan yang terasa janggal.</li></ul></section><p><strong>Sudah selesai?</strong> Pilih tombol di bawah untuk mengonfirmasi pemeriksaan.</p>"
+          },
+          "buttons": [
+            {
+              "id": "konfirmasi-pemeriksaan",
+              "label": "Saya sudah memeriksa",
+              "variant": "primary"
+            }
+          ]
+        }
+      }
+    },
+    "mail": {
+      "emails": [
+        {
+          "id": "email-panduan-portal",
+          "from_name": "Tim Pelatihan",
+          "from_email": "pelatihan@portal-latihan.test",
+          "subject": "Panduan pemeriksaan portal",
+          "preview": "Mohon periksa alamat sebelum membuka portal latihan.",
+          "body": "Halo, sebelum membuka portal latihan, arahkan kursor ke tautan dan periksa alamatnya. Setelah membaca panduan, konfirmasi pemeriksaan di portal.",
+          "time": "09:00",
+          "unread": true,
+          "is_phishing": false,
+          "links": [
+            {
+              "label": "Buka Portal Latihan",
+              "url": "https://portal-latihan.test/panduan"
+            }
+          ]
+        }
+      ]
+    },
+    "chat": { "contacts": [] },
+    "explorer": { "folders": {} },
+    "terminal": {
+      "initial_cwd": "C:\\Users\\Peserta",
+      "banner": "Terminal latihan",
+      "custom_commands": {}
+    }
+  },
+  "triggers": [
+    {
+      "id": "notifikasi-selesai-periksa",
+      "event": "button_clicked",
+      "target": "konfirmasi-pemeriksaan",
+      "once": true,
+      "when": [{ "type": "score_at_least", "points": 100 }],
+      "actions": [
+        {
+          "type": "show_notification",
+          "app": "Browser",
+          "title": "Pemeriksaan selesai",
+          "body": "Kamu sudah membuka portal latihan dan mengonfirmasi pemeriksaan."
+        }
+      ]
+    }
+  ],
+  "scoring_rules": {
+    "max_score": 100,
+    "passing_score": 70,
+    "rules": [
+      {
+        "id": "membuka-panduan",
+        "label": "Panduan dibuka",
+        "description": "Buka halaman panduan di portal latihan.",
+        "points": 40,
+        "type": "positive",
+        "event": "url_visited",
+        "target": "https://portal-latihan.test/panduan"
+      },
+      {
+        "id": "pemeriksaan-dikonfirmasi",
+        "label": "Pemeriksaan dikonfirmasi",
+        "description": "Pilih tombol konfirmasi setelah membuka halaman panduan.",
+        "points": 60,
+        "type": "positive",
+        "event": "button_clicked",
+        "target": "konfirmasi-pemeriksaan",
+        "when": [
+          {
+            "type": "event_seen",
+            "event": "url_visited",
+            "target": "https://portal-latihan.test/panduan"
+          }
+        ]
+      }
+    ]
+  }
+}
